@@ -8,7 +8,7 @@ const ConnectionTest = () => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  const API_BASE_URL = 'http://localhost:8080/api'
+  const API_BASE_URL = 'http://localhost:8081/api'
 
   useEffect(() => {
     testConnection()

@@ -9,3 +9,4 @@ public class InventoryTrackerApplication {
         SpringApplication.run(InventoryTrackerApplication.class, args);
     }
 }
+
