@@ -1,0 +1,19 @@
+version: '3'
+services:
+  database:
+    image: mongo:latest
+    container_name: mongodb
+    environment:
+      MONGO_INITDB_DATABASE: inventory_db
+    ports:
+      - "27017:27017"
+  app:
+    build: .
+    environment:
+      MONGO_HOST: database      # MongoDB service name in Docker Compose
+      MONGO_PORT: 27017         # MongoDB default port
+    depends_on:
+      - database
+    ports:
+      - "8081:8081"
+    container_name: inventory-tracker

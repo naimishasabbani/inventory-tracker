@@ -1,5 +1,5 @@
-// File: src/main/java/com/yourcompany/inventory/config/MongoConfig.java
 package com.example.inventory_tracker.config;
+
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.mongodb.config.AbstractMongoClientConfiguration;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
@@ -20,9 +20,14 @@ public class MongoConfig extends AbstractMongoClientConfiguration {
 
     @Override
     public MongoClient mongoClient() {
-        ConnectionString connectionString = new ConnectionString("mongodb://localhost:27017/inventory_db");
+        // Use environment variable for MongoDB connection string
+        String mongoHost = System.getenv("MONGO_HOST") != null ? System.getenv("MONGO_HOST") : "localhost";
+        String mongoPort = System.getenv("MONGO_PORT") != null ? System.getenv("MONGO_PORT") : "27017";
+        String connectionString = "mongodb://" + mongoHost + ":" + mongoPort + "/inventory_db";
+        
+        ConnectionString connString = new ConnectionString(connectionString);
         MongoClientSettings mongoClientSettings = MongoClientSettings.builder()
-                .applyConnectionString(connectionString)
+                .applyConnectionString(connString)
                 .build();
         return MongoClients.create(mongoClientSettings);
     }
